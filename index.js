@@ -234,6 +234,33 @@ async function confirmBillingPage(page) {
   await page.waitForSelector(confirmButton)
   await page.click(confirmButton)
 
+  // Wait for the modal dialog to appear and then click the "Confirmar" button
+  await page.waitForTimeout(500)
+
+  // Use XPath to find the button containing "Confirmar" text
+  try {
+    await page.waitForXPath('//button[span[text()="Confirmar"]]', {
+      visible: true,
+      timeout: 5000,
+    })
+    const [confirmarButton] = await page.$x(
+      '//button[span[text()="Confirmar"]]'
+    )
+    if (confirmarButton) await confirmarButton.click()
+  } catch (error) {
+    console.log("Error clicking Confirmar button:", error)
+    // Fallback: try to click any button in the dialog buttonset that contains "Confirmar"
+    const buttons = await page.$$(".ui-dialog-buttonset button.ui-button")
+    for (let button of buttons) {
+      const text = await page.evaluate((el) => el.textContent, button)
+      if (text.includes("Confirmar")) {
+        await button.click()
+        console.log("Clicked Confirmar button using fallback method")
+        break
+      }
+    }
+  }
+
   // return to home
   await page.waitForSelector(principalMenu)
   await page.click(principalMenu)
