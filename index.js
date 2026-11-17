@@ -54,7 +54,7 @@ async function mainPage(page) {
 }
 
 async function homePage(page) {
-  const billing_qty = 20
+  const billing_qty = 40
   counter += 1
 
   const elementHandle = await page.$("#novolveramostrar")
@@ -244,7 +244,7 @@ async function confirmBillingPage(page) {
       timeout: 5000,
     })
     const [confirmarButton] = await page.$x(
-      '//button[span[text()="Confirmar"]]'
+      '//button[span[text()="Confirmar"]]',
     )
     if (confirmarButton) await confirmarButton.click()
   } catch (error) {
