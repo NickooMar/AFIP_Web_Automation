@@ -1,7 +1,7 @@
 Project Name: AFIP Web Automation
 
 Description:
-This repository contains a Node.js application using Puppeteer for automating interactions with the AFIP (Administración Federal de Ingresos Públicos) website, a government tax and revenue authority website in Argentina. The application automates various tasks, such as logging in, navigating through the website, and interacting with date pickers.
+This repository contains a Go application using Playwright for automating interactions with the AFIP (Administración Federal de Ingresos Públicos) website, a government tax and revenue authority website in Argentina. The application automates various tasks, such as logging in, navigating through the website, and interacting with date pickers.
 
 Features:
 
@@ -14,15 +14,15 @@ Features:
 Usage:
 
     Clone the repository to your local machine.
-    Install the required dependencies using npm or yarn.
-    Create a .env file with your AFIP login credentials and configuration.
-    Run the application to automate your desired tasks on the AFIP website.
+    Create a .env file with your AFIP login credentials and configuration (see .env.example).
+    Run the application with `go run .` (the first run downloads the Playwright driver and Chromium).
+    Close the browser window or press Ctrl+C when it finishes.
 
 Dependencies:
 
-    Node.js
-    Puppeteer
-    dotenv
+    Go 1.23+
+    playwright-go (github.com/mxschmitt/playwright-go)
+    godotenv
 
 Contributing:
 Contributions to this project are welcome! If you encounter issues, have ideas for improvements, or want to add new features, feel free to submit a pull request or open an issue.
